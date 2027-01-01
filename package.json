@@ -1,0 +1,10 @@
+{
+  "name":"@local/tide", "version":"1.2.0", "type":"module", "private":true,
+  "description":"Adaptive ASCII ocean for DeepSeek Harness conversations", "license":"MIT",
+  "exports":{".":"./index.js","./client":"./lib/client.js","./locale/*.json":"./locale/*.json","./icon":"./icon.svg","./package.json":"./package.json"},
+  "repository":{"type":"git","url":"git+https://github.com/Hyzenciaga/dsh-ascii-shark-theme.git"},
+  "files":["index.js","lib/client.js","locale/*.json","icon.svg","cordis.patch.yml","NOTICE.md","LICENSE","README.en.md","docs/*.png","src","scripts"],
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-settings"]}},
+  "scripts":{"build":"node scripts/build-client.mjs","test":"node scripts/test.mjs","check":"tsc --noEmit --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --skipLibCheck src/entry.ts"},
+  "devDependencies":{"@types/react":"18.3.12","typescript":"5.9.3","esbuild":"0.28.2"}
+}
